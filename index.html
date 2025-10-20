@@ -141,7 +141,7 @@
         <option value="TWY9D79 - MOTO SEGURANÇA">
           TWY9D79 - MOTO SEGURANÇA
         </option>
-        <option value="TWY9E52 - MOTO SEGURANÇA">
+        <option value="TWY9E52 - MOTO PRIMEIRO SOCORROS">
           TWY9E52 - MOTO PRIMEIRO SOCORROS
         </option>
         <option value="FUS8515 - CAMINHAO PIPA">FUS8515 - CAMINHAO PIPA</option>
@@ -162,6 +162,19 @@
         style="display: none"
         placeholder="Digite a placa"
       />
+
+      <!-- Campo que aparece só para MOTO PRIMEIRO SOCORROS -->
+      <div id="firstAidDiv" style="display: none">
+        <label
+          ><i class="fas fa-kit-medical"></i> Material de primeiros
+          socorros:</label
+        >
+        <select name="firstAidStatus">
+          <option value="">Selecione</option>
+          <option value="Com alteração">Com alteração</option>
+          <option value="Sem alteração">Sem alteração</option>
+        </select>
+      </div>
 
       <label><i class="fas fa-road"></i> Finalidade:</label>
       <select name="purpose" id="purpose" required>
@@ -262,9 +275,7 @@
             <th>Foto Alteração</th>
           </tr>
         </thead>
-        <tbody id="tableBody">
-          <!-- registros adicionados aqui -->
-        </tbody>
+        <tbody id="tableBody"></tbody>
       </table>
     </div>
 
@@ -278,11 +289,19 @@
       const kmEndDiv = document.getElementById("kmEndDiv");
       const issueSelect = document.getElementById("issueSelect");
       const issueDetails = document.getElementById("issueDetails");
+      const firstAidDiv = document.getElementById("firstAidDiv");
 
       vehicle.addEventListener("change", () => {
         vehicleOther.style.display =
           vehicle.value === "Outro" ? "block" : "none";
         vehicleOther.required = vehicle.value === "Outro";
+
+        // Exibe campo de material de primeiros socorros apenas para TWY9E52
+        if (vehicle.value === "TWY9E52 - MOTO PRIMEIRO SOCORROS") {
+          firstAidDiv.style.display = "block";
+        } else {
+          firstAidDiv.style.display = "none";
+        }
       });
 
       purpose.addEventListener("change", () => {
@@ -313,5 +332,3 @@
     </script>
   </body>
 </html>
-
-
